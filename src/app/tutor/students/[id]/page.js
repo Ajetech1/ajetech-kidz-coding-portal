@@ -64,7 +64,7 @@ export default async function StudentDetail({ params }) {
           </p>
         </div>
         <Link
-          href={`/tutor/reports?student=${s._id}`}
+          href={`/tutor/reports/create?student=${s._id}`}
           className="rounded-xl bg-[#5b5bd6] px-6 py-3 text-[15px] font-semibold text-white transition hover:bg-[#4f4fc4]"
         >
           Create Report

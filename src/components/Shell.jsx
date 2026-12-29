@@ -18,6 +18,10 @@ import { ROLE_LABEL } from "@/lib/roles";
 const TITLES = {
   "/tutor/attendance": "Attendance History",
   "/tutor/attendance/create": "Submit Attendance",
+  "/tutor/reports": "My Reports",
+  "/tutor/reports/create": "Create Report",
+  "/admin/reports": "Reports",
+  "/director/reports": "Reports",
 };
 const initial = (n) => (n || "?").trim().charAt(0).toUpperCase();
 
@@ -163,7 +167,9 @@ export default function Shell({ user, unread, children }) {
                 {TITLES[path] ||
                   (path.startsWith("/tutor/attendance/")
                     ? "Attendance Details"
-                    : PORTAL_TITLE[role])}
+                    : path.startsWith("/tutor/reports/")
+                      ? "View Report"
+                      : PORTAL_TITLE[role])}
               </h2>
               <p className="text-[13px] text-mute">{now}</p>
             </div>

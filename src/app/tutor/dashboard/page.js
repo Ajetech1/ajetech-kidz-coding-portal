@@ -24,8 +24,8 @@ export default async function TutorDashboard() {
     Schedule.countDocuments({ tutor: me._id, dayOfWeek: now.getDay() }),
   ]);
   const thisMonth = reports.filter((r) => r.month === mk);
-  const done = thisMonth.filter((r) => ["submitted", "approved"].includes(r.status));
-  const pending = thisMonth.filter((r) => ["draft", "returned"].includes(r.status));
+  const done = thisMonth.filter((r) => ["pending", "submitted", "approved_admin", "approved"].includes(r.status));
+  const pending = thisMonth.filter((r) => ["pending", "submitted", "returned"].includes(r.status));
   const needReport = students.length - done.length;
 
   const auto = [];
@@ -47,7 +47,7 @@ export default async function TutorDashboard() {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="My Students" value={students.length} sub="Active students" icon={Users} tone="violet" />
         <StatCard label="Reports This Month" value={done.length} sub={monthLabel(mk)} icon={FileText} tone="soft" />
-        <StatCard label="Pending Reports" value={pending.length} sub="Draft / Returned" icon={PencilLine} tone="violet" />
+        <StatCard label="Pending Reports" value={pending.length} sub="Pending / Returned" icon={PencilLine} tone="violet" />
         <StatCard label="Today's Classes" value={todayCount} sub={now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} icon={CalendarDays} tone="green" />
       </div>
 
@@ -109,7 +109,7 @@ function BellIcon() {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>;
 }
 function StatusMark({ status }) {
-  const map = { approved: ["✓ Approved", "text-emerald-400"], submitted: ["Submitted", "text-blue-400"], draft: ["Draft", "text-slate-400"], returned: ["Returned", "text-amber-400"] };
+  const map = { approved: ["✓ Approved (Director)", "text-emerald-400"], approved_admin: ["✓ Approved (Manager)", "text-emerald-400"], pending: ["Pending", "text-amber-400"], submitted: ["Pending", "text-amber-400"], draft: ["Draft", "text-slate-400"], returned: ["Returned", "text-amber-400"] };
   const [t, c] = map[status] || map.draft;
   return <span className={`text-sm font-semibold ${c}`}>{t}</span>;
 }

@@ -17,7 +17,7 @@ export default async function StaffDashboard({ role }) {
     User.countDocuments({ role: "student", status: "active" }),
     User.countDocuments({ role: "tutor", status: "active" }),
     User.countDocuments({ role: "student", status: "active", tutor: null }),
-    Report.countDocuments({ status: "submitted" }),
+    Report.countDocuments({ status: { $in: ["pending", "submitted"] } }),
     Schedule.countDocuments({ dayOfWeek: now.getDay() }),
     Notice.find(role === "director" ? {} : { audience: "admin" }).sort({ createdAt: -1 }).limit(5).lean(),
     User.find({ role: "tutor", status: "active" }).select("name").lean(),
